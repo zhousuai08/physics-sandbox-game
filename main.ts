@@ -12,6 +12,9 @@
 // (bridge the chasm, topple the tower, lift the crate).
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// The dossier the judge reads is written to /output (or MAKEFUN_OUTPUT_DIR
+// outside the grader) and lists the game files, the screenshots and the text
+// of the game's source, in the order the page loads them.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -33,7 +36,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
-// screenshots/ and dossier.json).
+// screenshots/ and dossier.json). These caps mirror the kit's gate so a local run refuses exactly what the grader would.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },

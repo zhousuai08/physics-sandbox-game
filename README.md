@@ -71,3 +71,12 @@ cart mid-flight, the tower mid-topple, and a busy sandbox build.
 - `game/src/shots.js` — the deterministic screenshot scenes.
 - `game/src/main.js` — the game: toolbar, loop, win detection, overlays.
 - `vendor/makefun-game.ts` — the kit's dossier library, copied unchanged.
+
+## Play it
+
+Serve `game/` from any static server (for example `npx serve game` or
+`python3 -m http.server` inside `game/`) and open it in a desktop browser —
+no build step, no network requests. Build with the toolbar (keys 1–7 pick a
+part, Space plays/pauses, R resets), then try the three challenges: Span the
+Gap, Topple the Tower, and Sky Lift. Each challenge awards 1–3 stars — fewer
+parts used and a faster finish earn more.
