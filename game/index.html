@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wreckwright — Build it. Break it.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd23d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' font-family='sans-serif' font-weight='bold' fill='%232b2b2b'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <div class="brand">
+        <span class="brand-name">WRECKWRIGHT</span>
+        <span class="brand-tag">Build it. Break it.</span>
+      </div>
+      <nav id="level-tabs" aria-label="Levels"></nav>
+      <div id="tool-buttons" aria-label="Tools"></div>
+      <div class="actions">
+        <button id="play-btn" class="action-btn">▶ Play</button>
+        <button id="reset-btn" class="action-btn" title="Reset this level (R)">Reset</button>
+        <button id="clear-btn" class="action-btn" title="Remove everything you built">Clear</button>
+        <button id="sound-btn" class="action-btn" title="Toggle sound (M)">♪ Sound</button>
+      </div>
+      <div id="hud-line" class="hud-line"></div>
+    </header>
+    <main id="stage">
+      <canvas id="game-canvas"></canvas>
+      <div id="status" class="status"></div>
+      <div id="toast" class="toast"></div>
+      <div id="level-name" class="level-name"></div>
+    </main>
+  </div>
+
+  <div id="title-overlay" class="overlay">
+    <div class="overlay-card">
+      <h1>WRECKWRIGHT</h1>
+      <p class="overlay-tag">Build it. Break it.</p>
+      <p>Drag beams and ropes between joints, drop wheels, balls, balloons and
+      bombs, then press <b>Play</b> and watch your machine hold — or gloriously
+      fall apart. Beams snap under strain. Ropes only pull. Balloons lift.
+      Bombs solve everything, once.</p>
+      <p>Three challenges wait in the tabs above: bridge the chasm, topple the
+      tower, lift the crate. Or ignore them and build in the sandbox.</p>
+      <p class="overlay-cta">Click anywhere to start</p>
+      <p class="overlay-keys">Keys: 1–7 tools · G grab · E erase · Space play/pause · R reset · M sound</p>
+    </div>
+  </div>
+
+  <div id="win-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <div id="win-stars" class="win-stars">★★★</div>
+      <h2 id="win-title">Challenge complete!</h2>
+      <p>Your machine did what it was built to do.</p>
+      <div class="win-buttons">
+        <button id="win-next" class="action-btn big">Next challenge</button>
+        <button id="win-keep" class="action-btn big">Keep building</button>
+        <button id="win-replay" class="action-btn big">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

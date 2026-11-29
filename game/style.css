@@ -1,0 +1,96 @@
+/* Wreckwright — toolbar, stage and overlays. No web fonts, no images: the
+   whole game is system fonts and canvas paint, so it opens offline. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #2b3038;
+  color: #f2f2f2;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---- toolbar ---- */
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 14px 6px;
+  background: linear-gradient(#3a4048, #2e333b);
+  border-bottom: 2px solid #1d2126;
+  z-index: 5;
+}
+.brand { display: flex; flex-direction: column; line-height: 1.05; margin-right: 4px; }
+.brand-name { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #ffd23d; }
+.brand-tag { font-size: 11px; color: #b9c0c9; font-style: italic; }
+#level-tabs, #tool-buttons, .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font-family: inherit;
+  border: 1px solid #565e68;
+  background: #4a515b;
+  color: #f2f2f2;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover { background: #5a626e; }
+button.active { background: #ffd23d; border-color: #ffd23d; color: #222; font-weight: 700; }
+button.empty { opacity: 0.45; }
+.level-tab.active { background: #4ea8ff; border-color: #4ea8ff; color: #10233a; }
+.tool-btn { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 5px 8px; line-height: 1.15; }
+.tool-key { font-size: 10px; color: #aab2bd; }
+.tool-btn.active .tool-key { color: #5a4a00; }
+.tool-count { font-size: 11px; font-weight: 700; color: #ffd23d; }
+.tool-btn.active .tool-count { color: #5a4a00; }
+.action-btn { font-weight: 600; }
+.action-btn.big { padding: 10px 16px; font-size: 15px; }
+#play-btn { background: #2f7d4f; border-color: #2f7d4f; min-width: 96px; }
+#play-btn:hover { background: #378f5b; }
+.hud-line { width: 100%; font-size: 12px; color: #c9d1da; margin-top: -2px; }
+
+/* ---- stage ---- */
+#stage { position: relative; flex: 1; min-height: 0; background: #7ec3ee; }
+#game-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.status {
+  position: absolute; left: 12px; bottom: 10px;
+  background: rgba(20, 24, 30, 0.72); color: #f2f2f2;
+  padding: 6px 12px; border-radius: 6px; font-size: 13px;
+  max-width: min(560px, 70vw); pointer-events: none;
+}
+.level-name {
+  position: absolute; right: 12px; top: 10px;
+  background: rgba(20, 24, 30, 0.72); color: #ffd23d;
+  padding: 5px 10px; border-radius: 6px; font-size: 13px; font-weight: 700;
+  pointer-events: none;
+}
+.toast {
+  position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+  background: #c0392b; color: #fff; padding: 8px 16px; border-radius: 6px;
+  font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.15s;
+  pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 20, 28, 0.62);
+}
+.overlay[hidden] { display: none; }
+.overlay-card {
+  background: #f7f3e8; color: #2b2b2b;
+  border-radius: 14px; padding: 28px 34px; max-width: 560px; width: calc(100vw - 48px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.overlay-card h1 { margin: 0; font-size: 42px; letter-spacing: 4px; color: #b32727; }
+.overlay-card h2 { margin: 6px 0; font-size: 26px; }
+.overlay-tag { font-style: italic; color: #6a5a35; margin: 4px 0 14px; }
+.overlay-card p { line-height: 1.5; }
+.overlay-cta { font-weight: 800; color: #2f7d4f; font-size: 17px; }
+.overlay-keys { font-size: 12px; color: #7a7a7a; }
+.win-stars { font-size: 44px; color: #f5a623; letter-spacing: 6px; }
+.win-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.win-buttons .action-btn { background: #2f7d4f; border-color: #2f7d4f; }
